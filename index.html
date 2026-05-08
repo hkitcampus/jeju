@@ -1,0 +1,2572 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>마라도 — 가장 남쪽의 하루</title>
+  <meta name="description" content="대한민국 최남단 마라도, 막 배가 떠난 뒤에 비로소 보이는 섬. 입·출도 시간표와 숨은 관광 포인트를 담은 한 페이지 여행 웹진." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Gowun+Batang:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #F2EEE5;
+      --paper-2: #E8E2D4;
+      --ink: #1A1815;
+      --ink-soft: #4A453E;
+      --rule: #1A1815;
+      --accent: #D94A2D;
+      /* sunset / lighthouse coral */
+      --sea: #2F4858;
+      /* deep ocean */
+      --mute: #8B8378;
+      --grain-opacity: .06;
+      --col-gap: clamp(16px, 2.4vw, 32px);
+      --pad-x: clamp(20px, 5vw, 80px);
+      --pad-y: clamp(48px, 8vw, 120px);
+      --serif-ko: "Gowun Batang", "Fraunces", serif;
+      --serif-en: "Fraunces", "Gowun Batang", serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* paper grain texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+      opacity: var(--grain-opacity);
+      mix-blend-mode: multiply;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--paper)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    /* ─────────── Layout shell ─────────── */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--pad-x)
+    }
+
+    section {
+      padding: var(--pad-y) 0;
+      position: relative
+    }
+
+    /* ─────────── Top bar ─────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px var(--pad-x);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .nav>* {
+      pointer-events: auto
+    }
+
+    .nav__brand {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none
+    }
+
+    .nav__meta {
+      font-family: var(--sans);
+      font-weight: 500;
+      color: var(--ink-soft)
+    }
+
+    .nav__meta b {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    /* ─────────── Hero ─────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 0 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .hero__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-soft)
+    }
+
+    .hero__top span:last-child {
+      text-align: right
+    }
+
+    .hero__title {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      line-height: .88;
+      letter-spacing: -0.02em;
+      font-size: clamp(96px, 22vw, 320px);
+      margin-top: .15em;
+    }
+
+    .hero__title .latin {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      display: block;
+      font-size: .42em;
+      line-height: 1;
+      margin-top: .25em;
+      margin-left: .04em;
+    }
+
+    .hero__bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-top: auto;
+      padding-top: 80px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero__lede {
+      font-family: var(--serif-ko);
+      font-size: clamp(18px, 1.6vw, 24px);
+      line-height: 1.55;
+      max-width: 42ch;
+    }
+
+    .hero__lede em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+      font-size: .95em
+    }
+
+    .hero__scroll {
+      justify-self: end;
+      text-align: right;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-soft)
+    }
+
+    .hero__scroll svg {
+      display: block;
+      margin: 8px 0 0 auto
+    }
+
+    /* Wind line decoration */
+    .wind-line {
+      position: absolute;
+      height: 1px;
+      background: var(--ink);
+      transform-origin: left;
+      animation: draw 2.4s cubic-bezier(.2, .7, .2, 1) .3s both;
+    }
+
+    @keyframes draw {
+      from {
+        transform: scaleX(0)
+      }
+
+      to {
+        transform: scaleX(1)
+      }
+    }
+
+    /* ─────────── Intro narrative ─────────── */
+    .intro {
+      background: var(--paper);
+      padding-top: 0;
+    }
+
+    .intro__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      padding-top: var(--pad-y);
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent)
+    }
+
+    .section-label .num {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-soft);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 13px
+    }
+
+    .intro__title {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0;
+    }
+
+    .intro__title em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .intro__body {
+      font-family: var(--serif-ko);
+      font-size: clamp(17px, 1.3vw, 20px);
+      line-height: 1.85;
+      max-width: 50ch;
+    }
+
+    .intro__body p+p {
+      margin-top: 1.4em
+    }
+
+    .intro__body .drop {
+      float: left;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 5.5em;
+      line-height: .8;
+      margin: .05em .12em -.1em 0;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* ─────────── Coords block ─────────── */
+    .coords {
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--col-gap);
+      align-items: center;
+    }
+
+    .coord-num {
+      font-family: var(--serif-en);
+      font-weight: 300;
+      font-size: clamp(36px, 6vw, 88px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .coord-num span {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 400
+    }
+
+    .coord-mid {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ink-soft)
+    }
+
+    .coord-mid .pin {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      box-shadow: 0 0 0 4px rgba(217, 74, 45, .18);
+    }
+
+    /* ─────────── Map section ─────────── */
+    .map-section {
+      padding-top: var(--pad-y)
+    }
+
+    .map-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .map-head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+
+    .map-head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .map-head p {
+      font-family: var(--serif-ko);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 38ch;
+      justify-self: end;
+    }
+
+    .map-frame {
+      position: relative;
+      border: 1px solid var(--rule);
+      background: var(--paper-2);
+      overflow: hidden;
+    }
+
+    .map-frame img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .map-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(26, 24, 21, .08));
+    }
+
+    .map-caption {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--col-gap);
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .map-caption b {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: 11px
+    }
+
+    .map-caption strong {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    /* ─────────── Schedule ─────────── */
+    .schedule {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y)
+    }
+
+    .schedule__head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .schedule__head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+
+    .schedule__head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .schedule__head p {
+      font-family: var(--serif-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 42ch;
+      justify-self: end;
+    }
+
+    .timetable-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .timetable {
+      border-top: 2px solid var(--ink);
+    }
+
+    .timetable__cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 0 24px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .timetable__cap h3 {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    .timetable__cap h3 b {
+      font-family: var(--serif-ko);
+      font-style: normal;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: .78em;
+      margin-right: 8px
+    }
+
+    .timetable__cap span {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-soft)
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 32px 1fr 1fr 90px;
+      gap: 12px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(26, 24, 21, .18);
+    }
+
+    .row__n {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 14px
+    }
+
+    .row__t {
+      font-family: var(--serif-en);
+      font-weight: 300;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .row__stay {
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-align: right;
+      letter-spacing: .04em
+    }
+
+    .row.row--ghost .row__t {
+      color: var(--mute)
+    }
+
+    .row.row--ghost .row__stay {
+      font-style: italic;
+      color: var(--mute)
+    }
+
+    .schedule__notes {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--col-gap);
+    }
+
+    .schedule__notes div b {
+      display: block;
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 8px
+    }
+
+    .schedule__notes div span {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      display: block
+    }
+
+    .schedule__warn {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: var(--paper-2);
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      border-left: 2px solid var(--accent);
+    }
+
+    .schedule__warn b {
+      color: var(--ink)
+    }
+
+    /* ─────────── Hidden spots ─────────── */
+    .spots {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y);
+      background: var(--paper)
+    }
+
+    .spots__head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .spots__head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+
+    .spots__head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .spots__head p {
+      font-family: var(--serif-ko);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 42ch;
+      justify-self: end;
+    }
+
+    /* spot 1 — big feature with photo */
+    .spot-feature {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--col-gap);
+      align-items: start;
+      padding: 48px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .spot-feature.flip {
+      grid-template-columns: 7fr 5fr
+    }
+
+    .spot-feature.flip .spot-feature__img {
+      order: 1
+    }
+
+    .spot-feature.flip .spot-feature__text {
+      order: 2
+    }
+
+    .spot-feature__img {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-2)
+    }
+
+    .spot-feature__img img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .spot-feature__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px var(--rule);
+    }
+
+    .spot-feature__text {
+      padding: 8px 0
+    }
+
+    .spot-feature__num {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spot-feature__num::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+      max-width: 120px
+    }
+
+    .spot-feature__name {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: clamp(34px, 3.5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .spot-feature__romaji {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink-soft);
+      margin-bottom: 28px;
+    }
+
+    .spot-feature__body {
+      font-family: var(--serif-ko);
+      font-size: 16.5px;
+      line-height: 1.85;
+      max-width: 46ch;
+    }
+
+    .spot-feature__body p+p {
+      margin-top: 1em
+    }
+
+    .spot-feature.no-img {
+      grid-template-columns: 1fr;
+      padding: 56px 0;
+    }
+
+    .spot-feature.no-img .spot-feature__text {
+      max-width: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: start
+    }
+
+    /* spot list — typographic only */
+    .spot-list {
+      margin-top: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .spot-list__item {
+      display: grid;
+      grid-template-columns: 60px 1fr 1.2fr;
+      gap: var(--col-gap);
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+      align-items: start;
+      transition: background .3s ease;
+    }
+
+    .spot-list__item:hover {
+      background: var(--paper-2)
+    }
+
+    .spot-list__num {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 300;
+      padding-top: 6px;
+    }
+
+    .spot-list__name {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: clamp(22px, 2vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .spot-list__name small {
+      display: block;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+      letter-spacing: 0;
+    }
+
+    .spot-list__desc {
+      font-family: var(--serif-ko);
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    /* ─────────── Why visit ─────────── */
+    .why {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y)
+    }
+
+    .why h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(48px, 7vw, 110px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      margin-bottom: 80px;
+    }
+
+    .why h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .why-card {
+      padding: 48px 32px 48px 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .why-card:nth-child(3n) {
+      border-right: none;
+      padding-right: 0
+    }
+
+    .why-card:nth-child(n+4) {
+      border-top: 1px solid var(--rule);
+      padding-top: 48px
+    }
+
+    .why-card__num {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 48px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .why-card__title {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .why-card__body {
+      font-family: var(--serif-ko);
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+
+    /* ─────────── Tips ─────────── */
+    .tips {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y);
+      background: var(--paper-2)
+    }
+
+    .tips__head {
+      margin-bottom: 48px
+    }
+
+    .tips__head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .tips__head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .tip {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 20px;
+      padding: 28px 32px 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tip:nth-child(odd) {
+      border-right: 1px solid var(--rule);
+      padding-right: 32px
+    }
+
+    .tip:nth-child(even) {
+      padding-left: 32px
+    }
+
+    .tip__n {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 300;
+      padding-top: 4px;
+    }
+
+    .tip__title {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .tip__body {
+      font-family: var(--serif-ko);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    /* ─────────── Closing ─────────── */
+    .closing {
+      padding-top: var(--pad-y);
+      padding-bottom: calc(var(--pad-y) * .6);
+      text-align: center;
+      border-top: 1px solid var(--rule);
+    }
+
+    .closing__line {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--ink-soft);
+      letter-spacing: .04em;
+      margin-bottom: 32px;
+    }
+
+    .closing__big {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(38px, 5.5vw, 84px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin: 0 auto 48px;
+    }
+
+    .closing__big em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .closing__time {
+      font-family: var(--serif-en);
+      font-weight: 300;
+      font-size: clamp(64px, 12vw, 180px);
+      line-height: .9;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+
+    .closing__time small {
+      display: block;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 24px;
+    }
+
+    /* ─────────── Footer ─────────── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px var(--pad-x) 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    footer .latin-em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 13px;
+      color: var(--ink)
+    }
+
+    /* ─────────── Reveal animation ─────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .reveal[data-d="1"] {
+      transition-delay: .08s
+    }
+
+    .reveal[data-d="2"] {
+      transition-delay: .16s
+    }
+
+    .reveal[data-d="3"] {
+      transition-delay: .24s
+    }
+
+    .reveal[data-d="4"] {
+      transition-delay: .32s
+    }
+
+    /* ─────────── Story (history/myth/ecology/love) ─────────── */
+    .story {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y)
+    }
+
+    .story.story--alt {
+      background: var(--paper-2)
+    }
+
+    .story__head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-bottom: 64px;
+    }
+
+    .story__head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+
+    .story__head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .story__head p {
+      font-family: var(--serif-ko);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 42ch;
+      justify-self: end;
+    }
+
+    .story__inner {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      gap: calc(var(--col-gap) * 1.6);
+      align-items: start;
+      border-top: 1px solid var(--rule);
+      padding-top: 56px;
+    }
+
+    .story__inner.story__inner--flip {
+      grid-template-columns: 6fr 5fr
+    }
+
+    .story__inner.story__inner--flip .story__illust {
+      order: 1
+    }
+
+    .story__inner.story__inner--flip .story__text {
+      order: 2
+    }
+
+    .story__illust {
+      position: relative;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .story.story--alt .story__illust {
+      background: var(--paper)
+    }
+
+    .story__illust svg {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
+
+    .story__illust__cap {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .story__illust__cap span:last-child {
+      font-family: var(--serif-en);
+      font-style: italic;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 12px;
+      color: var(--accent)
+    }
+
+    .story__text {
+      padding-top: 8px
+    }
+
+    .story__kicker {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .story__kicker::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+      max-width: 120px
+    }
+
+    .story__title {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .story__body {
+      font-family: var(--serif-ko);
+      font-size: 16.5px;
+      line-height: 1.85;
+      max-width: 48ch;
+    }
+
+    .story__body p+p {
+      margin-top: 1.1em
+    }
+
+    .story__body em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+      font-size: .95em
+    }
+
+    .story__body strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .story__pull {
+      margin-top: 32px;
+      padding: 18px 0 18px 22px;
+      border-left: 2px solid var(--accent);
+      font-family: var(--serif-ko);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .story__pull em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500
+    }
+
+    .story__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .story__chips span {
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+    }
+
+    .story__chips span b {
+      color: var(--accent);
+      font-weight: 600;
+      font-style: italic;
+      font-family: var(--serif-en);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-right: 6px
+    }
+
+    /* ─────────── Video section ─────────── */
+    .video-section {
+      padding-top: var(--pad-y);
+      padding-bottom: var(--pad-y);
+      background: var(--ink);
+      color: var(--paper)
+    }
+
+    .video-section .section-label {
+      color: var(--accent)
+    }
+
+    .video-section .section-label::before {
+      background: var(--accent)
+    }
+
+    .video-section .section-label .num {
+      color: #9b9078
+    }
+
+    .video__head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--col-gap);
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .video__head h2 {
+      font-family: var(--serif-ko);
+      font-weight: 400;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--paper);
+    }
+
+    .video__head h2 em {
+      font-family: var(--serif-en);
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400
+    }
+
+    .video__head p {
+      font-family: var(--serif-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 38ch;
+      justify-self: end;
+      color: #bdb6a8;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: calc(var(--col-gap) * 1.4);
+      align-items: start;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 1px solid #34302a;
+      background: #0a0908;
+      overflow: hidden;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video__meta {
+      padding-top: 4px
+    }
+
+    .video__meta__chan {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #9b9078;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video__meta__chan::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%
+    }
+
+    .video__meta__title {
+      font-family: var(--serif-ko);
+      font-weight: 700;
+      font-size: clamp(22px, 2.2vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--paper);
+    }
+
+    .video__meta__sub {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 15px;
+      color: #9b9078;
+      margin-bottom: 24px;
+    }
+
+    .summary {
+      font-family: var(--serif-ko);
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #d4cdbe;
+    }
+
+    .summary p+p {
+      margin-top: .9em
+    }
+
+    .summary__more {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .55s cubic-bezier(.2, .7, .2, 1), opacity .35s ease;
+    }
+
+    .summary.is-open .summary__more {
+      max-height: 1200px;
+      opacity: 1;
+      margin-top: .9em;
+    }
+
+    .summary__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 11px 18px;
+      background: transparent;
+      border: 1px solid #4a443c;
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+
+    .summary__toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .summary__toggle .tog {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      position: relative;
+    }
+
+    .summary__toggle .tog::before,
+    .summary__toggle .tog::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+      transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .summary__toggle .tog::before {
+      top: 5px;
+      left: 0;
+      width: 11px;
+      height: 1px
+    }
+
+    .summary__toggle .tog::after {
+      top: 0;
+      left: 5px;
+      width: 1px;
+      height: 11px
+    }
+
+    .summary__toggle.is-open .tog::after {
+      transform: scaleY(0)
+    }
+
+    .summary__toggle .lbl-close {
+      display: none
+    }
+
+    .summary__toggle.is-open .lbl-open {
+      display: none
+    }
+
+    .summary__toggle.is-open .lbl-close {
+      display: inline
+    }
+
+    /* ─────────── Responsive ─────────── */
+    @media (max-width: 880px) {
+
+      .hero__bottom,
+      .intro__inner,
+      .map-head,
+      .schedule__head,
+      .spots__head,
+      .timetable-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .map-head p,
+      .schedule__head p,
+      .spots__head p {
+        justify-self: start;
+        margin-top: 8px
+      }
+
+      .map-caption {
+        grid-template-columns: 1fr;
+        gap: 18px
+      }
+
+      .schedule__notes {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .spot-feature,
+      .spot-feature.flip {
+        grid-template-columns: 1fr
+      }
+
+      .spot-feature.flip .spot-feature__img {
+        order: 0
+      }
+
+      .spot-feature.flip .spot-feature__text {
+        order: 1
+      }
+
+      .spot-feature.no-img .spot-feature__text {
+        grid-template-columns: 1fr
+      }
+
+      .spot-list__item {
+        grid-template-columns: 32px 1fr;
+        gap: 16px
+      }
+
+      .spot-list__desc {
+        grid-column: 2/-1
+      }
+
+      .coords {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        text-align: center
+      }
+
+      .coord-num {
+        font-size: 14vw
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr
+      }
+
+      .why-card {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 40px 0
+      }
+
+      .why-card:nth-child(n+4) {
+        border-top: none;
+        padding-top: 40px
+      }
+
+      .why-card:last-child {
+        border-bottom: none
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr
+      }
+
+      .tip:nth-child(odd) {
+        border-right: none;
+        padding-right: 0
+      }
+
+      .tip:nth-child(even) {
+        padding-left: 0
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center
+      }
+
+      .nav__meta {
+        display: none
+      }
+
+      .story__head,
+      .video__head {
+        grid-template-columns: 1fr
+      }
+
+      .story__head p,
+      .video__head p {
+        justify-self: start;
+        margin-top: 8px
+      }
+
+      .story__inner,
+      .story__inner.story__inner--flip {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .story__inner.story__inner--flip .story__illust {
+        order: 0
+      }
+
+      .story__inner.story__inner--flip .story__text {
+        order: 1
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <span class="nav__brand">— marado, kr</span>
+    <span class="nav__meta">한 페이지 여행 웹진 · <b>Vol. 01</b></span>
+  </nav>
+
+  <!-- ─────── HERO ─────── -->
+  <header class="hero shell">
+    <div class="hero__top reveal">
+      <span>Korea’s southernmost island<br />마라도 · 馬羅島</span>
+      <span>33° 06′ 30″ N<br />126° 16′ 30″ E</span>
+    </div>
+
+    <h1 class="hero__title reveal" data-d="1">
+      마라도
+      <span class="latin">a one-page zine</span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__lede reveal" data-d="2">
+        막 배가 떠난 뒤에야, 섬은 비로소 자기 얼굴을 보여준다.<br />
+        <em>The wind, the cliffs, the long quiet</em> — 가장 남쪽에서만 들리는 시간이 있다.
+      </p>
+      <div class="hero__scroll reveal" data-d="3">
+        Scroll<br />아래로
+        <svg width="14" height="36" viewBox="0 0 14 36" fill="none">
+          <path d="M7 1 V34 M1 28 L7 34 L13 28" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─────── INTRO ─────── -->
+  <section class="intro shell">
+    <div class="intro__inner">
+      <div>
+        <div class="section-label reveal"><span class="num">01 / 시작하며</span> Prologue</div>
+        <h2 class="intro__title reveal" data-d="1">
+          고구마 모양의 작은 섬,<br />
+          둘레는 <em>4.2km</em>,<br />
+          걸어서 한 시간 반.
+        </h2>
+      </div>
+      <div class="intro__body reveal" data-d="2">
+        <p><span class="drop">마</span>라도는 모슬포항에서 남쪽으로 11km, 운진항·송악산항에서 배로 약 30분 거리에 떠 있는 섬이다. 면적은 약 9만 평, 가장 긴 길이가
+          1.3km에 불과한 이 섬은 2000년 천연기념물 제423호로 지정되었다.</p>
+        <p>관광객 대부분은 한 시간 반쯤 머무르다 떠난다. 그래서 마라도는 <em>“막 배가 떠난 뒤”</em>를 아는 사람에게만 진짜 얼굴을 내민다. 사람들이 빠진 자리에 남는 건 바람, 잔디, 그리고
+          등대뿐이다. 가만히 서 있는 것이 가장 어울리는 섬.</p>
+      </div>
+    </div>
+
+    <div class="coords reveal">
+      <div class="coord-num">33°06′<span>30″N</span></div>
+      <div class="coord-mid">
+        <div class="pin"></div>
+        대한민국<br />최남단<br />좌표
+      </div>
+      <div class="coord-num"><span>126°</span>16′30″E</div>
+    </div>
+  </section>
+
+  <!-- ─────── HISTORY ─────── -->
+  <section class="story shell">
+    <div class="story__head">
+      <div>
+        <div class="section-label reveal"><span class="num">02 / 역사</span> History</div>
+        <h2 class="reveal" data-d="1">
+          <em>1883년</em>의 연기,<br />
+          그 보름의 흔적.
+        </h2>
+      </div>
+      <p class="reveal" data-d="2">
+        마라도는 본래 칡넝쿨이 우거진 무인도였다. <em>『탐라순력도』(1702)</em>에 麻羅島(칡 마라도)로 기록됐을 만큼 원시림이 빽빽했던 섬은, 한 번의 불씨로 풍경 전체를 잃었다.
+      </p>
+    </div>
+
+    <div class="story__inner reveal">
+      <div class="story__illust">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#1A1815" stroke-width="0.5" opacity="0.35" />
+            </pattern>
+          </defs>
+          <!-- horizon -->
+          <line x1="0" y1="180" x2="400" y2="180" stroke="#1A1815" stroke-width="1" />
+          <!-- distant island silhouette (Jeju mainland) -->
+          <path d="M0 180 Q40 168 90 172 Q140 176 180 170 Q220 164 270 172 L270 180 Z" fill="url(#hatch)"
+            stroke="#1A1815" stroke-width="0.8" />
+          <!-- pine trees (forest before clearing) -->
+          <g stroke="#1A1815" stroke-width="1.1" fill="none" stroke-linecap="round">
+            <path d="M40 180 L40 142 M30 156 L50 156 M33 148 L47 148" />
+            <path d="M70 180 L70 130 M58 148 L82 148 M62 138 L78 138 M65 132 L75 132" />
+            <path d="M102 180 L102 152 M93 162 L111 162 M96 156 L108 156" />
+            <path d="M135 180 L135 138 M122 154 L148 154 M127 144 L143 144" />
+          </g>
+          <!-- the burning tree (coral flames) -->
+          <g stroke="#D94A2D" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M210 180 L210 145" />
+            <path d="M198 162 Q210 158 222 162" />
+            <!-- flames -->
+            <path d="M205 145 Q200 132 207 122 Q214 112 210 100 Q206 90 213 80" />
+            <path d="M213 145 Q220 130 213 118 Q206 105 215 92" />
+            <path d="M198 150 Q193 142 200 134" />
+            <!-- ground flames row -->
+            <path
+              d="M180 178 L185 168 L190 178 L195 165 L200 178 L205 170 L210 178 L215 165 L220 178 L225 170 L230 178 L235 168 L240 178" />
+          </g>
+          <!-- smoke rising -->
+          <g stroke="#1A1815" stroke-width="0.7" fill="none" opacity="0.55">
+            <path d="M213 75 Q220 65 215 55 Q210 45 220 35 Q230 25 222 15" />
+            <path d="M205 80 Q198 70 202 60 Q205 52 198 42" />
+            <path d="M222 70 Q230 60 226 50" />
+          </g>
+          <!-- year typography in coral -->
+          <text x="290" y="120" font-family="Fraunces, serif" font-size="56" font-style="italic" font-weight="300"
+            fill="#D94A2D" letter-spacing="-2">1883</text>
+          <!-- waves -->
+          <g stroke="#1A1815" stroke-width="0.7" fill="none" opacity="0.4">
+            <path
+              d="M0 220 Q15 215 30 220 T60 220 T90 220 T120 220 T150 220 T180 220 T210 220 T240 220 T270 220 T300 220 T330 220 T360 220 T400 220" />
+            <path
+              d="M0 245 Q15 240 30 245 T60 245 T90 245 T120 245 T150 245 T180 245 T210 245 T240 245 T270 245 T300 245 T330 245 T360 245 T400 245" />
+            <path
+              d="M0 270 Q15 265 30 270 T60 270 T90 270 T120 270 T150 270 T180 270 T210 270 T240 270 T270 270 T300 270 T330 270 T360 270 T400 270" />
+          </g>
+        </svg>
+        <div class="story__illust__cap">
+          <span>Plate 01 — Burning of the forest</span>
+          <span>고종 20</span>
+        </div>
+      </div>
+
+      <div class="story__text">
+        <div class="story__kicker">— 마라도가 무인도였던 때까지</div>
+        <h3 class="story__title">한 번의 불이 섬의 얼굴을 바꿔놓았다.</h3>
+        <div class="story__body">
+          <p><strong>1883년(고종 20)</strong>, 모슬포에 살던 김씨·나씨·한씨 등 <em>가난한 농어민 4–5세대</em>가 제주목사 심현택으로부터 개간 허가를 받아 마라도에 들어왔다.
+            처음 입도한 사람들은 식량이 부족해 해산물로 연명했고, 농지를 만들기 위해 숲 전체에 불을 놓았다. 연기는 보름 동안 멈추지 않았다고 전해진다.</p>
+          <p>이 화전 이후 원시림은 사라졌고, 그래서 지금의 마라도는 <em>나무 없는 풀섬</em>이 되었다. 1915년에는 일제가 항로 표지로 마라도 등대를 세웠고, 1981년 가파리에서 마라리로
+            분리되며 행정구역이 독립했다. 그리고 2000년, 섬 전체가 <strong>천연기념물 제423호</strong>로 지정되었다.</p>
+        </div>
+        <div class="story__chips">
+          <span><b>1883</b>입도·화전 시작</span>
+          <span><b>1915</b>마라도 등대 점등</span>
+          <span><b>1981</b>마라리 분리</span>
+          <span><b>2000</b>천연기념물 지정</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── MYTH ─────── -->
+  <section class="story story--alt shell">
+    <div class="story__head">
+      <div>
+        <div class="section-label reveal"><span class="num">03 / 신화</span> Myth</div>
+        <h2 class="reveal" data-d="1">
+          애기업개의 이야기,<br />
+          섬이 <em>당신</em>이 된 이유.
+        </h2>
+      </div>
+      <p class="reveal" data-d="2">
+        마라도에 처음 도착해 시계 반대 방향으로 걸으면 가장 먼저 만나는 작은 돌담. 사람 키도 안 되는 둥근 담 안에는 슬픈 전설이 살고 있다.
+      </p>
+    </div>
+
+    <div class="story__inner story__inner--flip reveal">
+      <div class="story__text">
+        <div class="story__kicker">— 할망당, 처녀당, 비바리당</div>
+        <h3 class="story__title">두고 온 아이가, 섬의 신이 되었다.</h3>
+        <div class="story__body">
+          <p>옛날 마라도가 무인도였을 때, 모슬포 잠녀들은 며칠씩 머물며 물질을 했다. 어느 해, 한 잠녀가 <strong>아기</strong>와 그 아이를 돌보던 <strong>애기업개</strong>를
+            데리고 섬에 왔다. 며칠 뒤 돌아가려 하자 풍랑이 거세어 도무지 떠날 수 없었다.</p>
+          <p>그날 밤 상군 잠녀의 꿈에 누군가 일러주기를, <em>“애기업개를 두고 가야 무사히 섬을 나갈 수 있다.”</em> 잠녀들은 애기업개를 속여 두고 떠났다. 발버둥 치며 손 흔드는 어린 손길을
+            등진 채.</p>
+          <p>이듬해 다시 와보니 애기업개는 돌언덕에 뼈만 앙상하게 남아 있었다. 미안한 마음에 사람들은 그 자리에 <strong>본향당</strong>을 짓고 해마다 당제를 올렸다. 그렇게 두고 온 아이는
+            원망 대신, <em>마라도 잠녀들의 안녕을 지켜주는 신</em>이 되었다.</p>
+        </div>
+        <div class="story__pull">
+          “당이 있는 바위에 올라서면 바람이 세게 분다.”<br />
+          <em>— a still-living taboo on the island.</em>
+        </div>
+      </div>
+
+      <div class="story__illust">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- horizon -->
+          <line x1="0" y1="170" x2="400" y2="170" stroke="#1A1815" stroke-width="1" />
+          <!-- waves -->
+          <g stroke="#1A1815" stroke-width="0.7" fill="none" opacity="0.4">
+            <path
+              d="M0 200 Q15 195 30 200 T60 200 T90 200 T120 200 T150 200 T180 200 T210 200 T240 200 T270 200 T300 200 T330 200 T360 200 T400 200" />
+            <path
+              d="M0 220 Q15 215 30 220 T60 220 T90 220 T120 220 T150 220 T180 220 T210 220 T240 220 T270 220 T300 220 T330 220 T360 220 T400 220" />
+            <path
+              d="M0 245 Q15 240 30 245 T60 245 T90 245 T120 245 T150 245 T180 245 T210 245 T240 245 T270 245 T300 245 T330 245 T360 245 T400 245" />
+          </g>
+
+          <!-- departing boat (small, far) -->
+          <g stroke="#1A1815" stroke-width="1" fill="none">
+            <path d="M310 168 L344 168 L338 178 L316 178 Z" />
+            <line x1="327" y1="168" x2="327" y2="152" />
+            <path d="M327 152 L340 168" />
+            <!-- wake -->
+            <path d="M306 175 Q300 178 290 178" opacity="0.5" />
+          </g>
+
+          <!-- cliff edge -->
+          <path d="M0 170 L0 220 L80 220 L80 175 Q60 172 40 174 Q20 176 0 170 Z" fill="#1A1815" opacity="0.06"
+            stroke="#1A1815" stroke-width="0.8" />
+
+          <!-- small figure (애기업개) on cliff -->
+          <g stroke="#1A1815" stroke-width="1.2" fill="none" stroke-linecap="round">
+            <!-- body -->
+            <circle cx="40" cy="158" r="4" fill="#D94A2D" stroke="#D94A2D" />
+            <path d="M40 162 L40 180" />
+            <!-- arm raised -->
+            <path d="M40 168 L52 158" stroke="#D94A2D" />
+            <!-- legs -->
+            <path d="M40 180 L36 192 M40 180 L44 192" />
+          </g>
+
+          <!-- The shrine (round stone wall) - centerpiece -->
+          <g transform="translate(200,140)">
+            <!-- stone-stack circle (perspective oval) -->
+            <ellipse cx="0" cy="50" rx="80" ry="22" fill="none" stroke="#1A1815" stroke-width="1.2" />
+            <ellipse cx="0" cy="50" rx="80" ry="22" fill="#1A1815" opacity="0.05" />
+            <!-- stones around the rim -->
+            <g stroke="#1A1815" stroke-width="1" fill="#F2EEE5">
+              <ellipse cx="-72" cy="46" rx="9" ry="6" />
+              <ellipse cx="-54" cy="42" rx="10" ry="6.5" />
+              <ellipse cx="-32" cy="40" rx="11" ry="7" />
+              <ellipse cx="-8" cy="38" rx="11" ry="7" />
+              <ellipse cx="18" cy="39" rx="10" ry="6.5" />
+              <ellipse cx="42" cy="42" rx="11" ry="7" />
+              <ellipse cx="64" cy="46" rx="10" ry="6.5" />
+              <!-- back row, smaller -->
+              <ellipse cx="-60" cy="34" rx="8" ry="5" />
+              <ellipse cx="-40" cy="32" rx="9" ry="5.5" />
+              <ellipse cx="-18" cy="30" rx="9" ry="5.5" />
+              <ellipse cx="6" cy="29" rx="9" ry="5.5" />
+              <ellipse cx="28" cy="30" rx="9" ry="5.5" />
+              <ellipse cx="50" cy="32" rx="8" ry="5" />
+            </g>
+            <!-- offering inside (small flame) -->
+            <g stroke="#D94A2D" stroke-width="1.3" fill="none" stroke-linecap="round">
+              <path d="M0 50 Q-3 42 0 36 Q3 30 -1 22" />
+              <path d="M-4 50 L-4 46 M4 50 L4 46" />
+            </g>
+          </g>
+
+          <!-- caption coordinates -->
+          <text x="20" y="280" font-family="Fraunces, serif" font-size="11" font-style="italic" fill="#1A1815"
+            opacity="0.55">— 본향당 · Halmang-dang</text>
+        </svg>
+        <div class="story__illust__cap">
+          <span>Plate 02 — The shrine of the left-behind</span>
+          <span>halmang-dang</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────── MAP ─────── -->
+  <section class="map-section shell">
+    <div class="map-head">
+      <h2 class="reveal">
+        섬을 한 바퀴<br />
+        도는 데 <em>한 시간 반</em>.
+      </h2>
+      <p class="reveal" data-d="1">
+        선착장에 내려 시계 반대 방향으로 걸으면, 할망당 → 마라분교 → 기원정사 → 최남단비 → 마라도등대 → 성당으로 이어지는 자연스러운 동선이 만들어진다.
+      </p>
+    </div>
+
+    <div class="map-frame reveal" data-d="2">
+      <img src="images/marado-map.png" alt="마라도 안내 지도" />
+    </div>
+
+    <div class="map-caption reveal" data-d="3">
+      <div><b>면적 / Area</b> 약 0.3km² <strong>(9만 평)</strong></div>
+      <div><b>둘레 / Coastline</b> 4.2km · 도보 <strong>1–2 시간</strong></div>
+      <div><b>주민 / Residents</b> 약 130명 <strong>(59 가구)</strong></div>
+    </div>
+  </section>
+
+  <!-- ─────── SCHEDULE ─────── -->
+  <section class="schedule shell">
+    <div class="schedule__head">
+      <h2 class="reveal">
+        <em>입도 · 출도</em><br />
+        배편 시간표.
+      </h2>
+      <p class="reveal" data-d="1">
+        마라도행 정기 여객선은 <b>송악산항(산이수동항)</b>과 <b>운진항(모슬포 남항)</b> 두 곳에서 출발한다. 편도 약 30분, 섬 체류 시간은 항차에 따라 1시간 30분 ~ 2시간이다.
+      </p>
+    </div>
+
+    <div class="timetable-wrap">
+      <!-- 09:20 첫배 -->
+      <div class="timetable reveal">
+        <div class="timetable__cap">
+          <h3><b>A</b><em>First boat 09:20</em></h3>
+          <span>송악산항 기준</span>
+        </div>
+
+        <div class="row row--ghost">
+          <div class="row__n">—</div>
+          <div class="row__t">—</div>
+          <div class="row__t">10:00</div>
+          <div class="row__stay">전날 숙박</div>
+        </div>
+        <div class="row">
+          <div class="row__n">01</div>
+          <div class="row__t">09:20</div>
+          <div class="row__t">11:30</div>
+          <div class="row__stay">1h 40m</div>
+        </div>
+        <div class="row">
+          <div class="row__n">02</div>
+          <div class="row__t">10:50</div>
+          <div class="row__t">13:20</div>
+          <div class="row__stay">2h 00m</div>
+        </div>
+        <div class="row">
+          <div class="row__n">03</div>
+          <div class="row__t">12:40</div>
+          <div class="row__t">14:50</div>
+          <div class="row__stay">1h 40m</div>
+        </div>
+        <div class="row">
+          <div class="row__n">04</div>
+          <div class="row__t">14:10</div>
+          <div class="row__t">16:10</div>
+          <div class="row__stay">1h 30m</div>
+        </div>
+        <div class="row row--ghost">
+          <div class="row__n">—</div>
+          <div class="row__t">15:30</div>
+          <div class="row__t">—</div>
+          <div class="row__stay">편도 · 숙박</div>
+        </div>
+      </div>
+
+      <!-- 10:00 첫배 -->
+      <div class="timetable reveal" data-d="1">
+        <div class="timetable__cap">
+          <h3><b>B</b><em>First boat 10:00</em></h3>
+          <span>송악산항 기준</span>
+        </div>
+
+        <div class="row row--ghost">
+          <div class="row__n">—</div>
+          <div class="row__t">—</div>
+          <div class="row__t">10:40</div>
+          <div class="row__stay">전날 숙박</div>
+        </div>
+        <div class="row">
+          <div class="row__n">01</div>
+          <div class="row__t">10:00</div>
+          <div class="row__t">12:30</div>
+          <div class="row__stay">2h 00m</div>
+        </div>
+        <div class="row">
+          <div class="row__n">02</div>
+          <div class="row__t">11:50</div>
+          <div class="row__t">14:10</div>
+          <div class="row__stay">1h 50m</div>
+        </div>
+        <div class="row">
+          <div class="row__n">03</div>
+          <div class="row__t">13:30</div>
+          <div class="row__t">15:30</div>
+          <div class="row__stay">1h 30m</div>
+        </div>
+        <div class="row row--ghost">
+          <div class="row__n">—</div>
+          <div class="row__t">14:50</div>
+          <div class="row__t">—</div>
+          <div class="row__stay">편도 · 숙박</div>
+        </div>
+        <div class="row" style="visibility:hidden">
+          <div class="row__n">—</div>
+          <div class="row__t">—</div>
+          <div class="row__t">—</div>
+          <div class="row__stay">—</div>
+        </div>
+        <div class="row" style="visibility:hidden">
+          <div class="row__n">—</div>
+          <div class="row__t">—</div>
+          <div class="row__t">—</div>
+          <div class="row__stay">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule__notes reveal" data-d="2">
+      <div><b>편도 30 min</b><span>송악산항 ↔ 마라도. 항차는 일자별로 달라질 수 있다.</span></div>
+      <div><b>왕복 ₩18,000</b><span>2026 기준 성인 1인. 도민 할인·단체 할인 별도.</span></div>
+      <div><b>출항 30 min 전</b><span>매표소 도착이 안전. 신분증 원본 필수 지참.</span></div>
+      <div><b>App 가보고 싶은 섬</b><span>예매·취소·실시간 운항 정보를 한 번에.</span></div>
+    </div>
+
+    <p class="schedule__warn reveal" data-d="3">
+      <b>※ 운항 안내.</b> 시간표는 송악페리 기준이며 운진항(모슬포 남항)도 비슷한 시간대로 운영되지만 선사·예매 시스템이 분리되어 있다. 기상 상황·파도·결빙 등에 따라 운항 시각이 변동되거나 결항될
+      수 있으므로, 출발 전 송악페리(<u>songakferry.com</u>) 또는 마라도가파도 정기여객선(<u>wonderfulis.co.kr</u>)에서 최종 시간을 반드시 확인할 것.
+    </p>
+  </section>
+
+  <!-- ─────── HIDDEN SPOTS ─────── -->
+  <section class="spots shell">
+    <div class="spots__head">
+      <h2 class="reveal">
+        <em>천천히</em> 걸을 때만<br />
+        보이는 마라도.
+      </h2>
+      <p class="reveal" data-d="1">
+        대부분의 여행자는 자장면 한 그릇과 최남단비 사진 한 장으로 섬을 떠난다. 그러나 마라도의 진짜 얼굴은, 사이사이의 작은 풍경에 숨어 있다.
+      </p>
+    </div>
+
+    <!-- Lighthouse feature -->
+    <div class="spot-feature reveal">
+      <div class="spot-feature__img">
+        <img src="images/marado-lighthouse.jpg" alt="마라도 등대" />
+      </div>
+      <div class="spot-feature__text">
+        <div class="spot-feature__num">No. 01 — Lighthouse</div>
+        <div class="spot-feature__name">마라도 등대</div>
+        <div class="spot-feature__romaji">— Marado Lighthouse, est. 1915</div>
+        <div class="spot-feature__body">
+          <p>섬에서 가장 높은 자리(해발 약 39m)에 서서, 매 10초마다 한 번씩 빛을 보낸다. 그 빛은 48km 밖 바다 위 배에까지 닿는다. 1915년 점등된 이래 한 세기 넘게 같은 일을 해왔고,
+            전 세계 해도(海圖)에 표기되는 이정표가 되었다.</p>
+          <p>등대 마당에는 세계 유명 등대 모형들이 놓여 있다. 그 미니어처들 사이에서 진짜 등대를 올려다볼 때, “가장 남쪽”이라는 말이 비로소 무게를 갖는다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cathedral feature (flipped) -->
+    <div class="spot-feature flip reveal">
+      <div class="spot-feature__text">
+        <div class="spot-feature__num">No. 02 — Cathedral</div>
+        <div class="spot-feature__name">마라도 성당</div>
+        <div class="spot-feature__romaji">— Marado Catholic Chapel</div>
+        <div class="spot-feature__body">
+          <p>전복 껍데기를 닮은 둥근 지붕, 해삼을 본뜬 종탑. 마라도 성당은 이 섬의 바다가 그대로 건축이 된 곳이다. 사제는 상주하지 않지만, 배가 뜨는 시간에는 문이 열려 있어 누구든 잠시 앉아 있다
+            갈 수 있다.</p>
+          <p>절벽 끝에 면해 있어 미사보다 먼저 바람이 들어오고, 유리 천장으로는 오후의 햇살이 천천히 내려온다. 가장 남쪽에서 가장 조용한 기도가 머무는 자리.</p>
+        </div>
+      </div>
+      <div class="spot-feature__img">
+        <img src="images/marado-cathedral.jpg" alt="마라도 성당" />
+      </div>
+    </div>
+
+    <!-- Other hidden spots — typographic list -->
+    <div class="spot-list">
+      <div class="spot-list__item reveal">
+        <div class="spot-list__num">03</div>
+        <div class="spot-list__name">대한민국 최남단비<small>The Southernmost Monument</small></div>
+        <div class="spot-list__desc">1985년에 세워진 비석. 좌표가 새겨진 돌 너머는 곧장 망망대해다. 인증샷 한 장과 함께, 발끝에서부터 시작되는 “끝”이라는 감각.</div>
+      </div>
+      <div class="spot-list__item reveal" data-d="1">
+        <div class="spot-list__num">04</div>
+        <div class="spot-list__name">할망당 (아기업개당)<small>Halmang-dang Shrine</small></div>
+        <div class="spot-list__desc">시계 반대 방향으로 걸으면 가장 먼저 만나는 본향당. 둥근 돌담과 작은 제단이 전부지만, 잠녀들의 안녕을 비는 옛 전설이 깃들어 있다.</div>
+      </div>
+      <div class="spot-list__item reveal" data-d="2">
+        <div class="spot-list__num">05</div>
+        <div class="spot-list__name">팔각정 — 일몰 명소<small>Octagonal Pavilion at Sunset</small></div>
+        <div class="spot-list__desc">자리덕 선착장에서 자장면거리 쪽으로 조금만 걸으면 나오는 정자. 마지막 배가 떠난 뒤, 텅 빈 팔각정에 앉아 보는 노을이 마라도에서 가장 차분한
+          풍경이다.</div>
+      </div>
+      <div class="spot-list__item reveal" data-d="3">
+        <div class="spot-list__num">06</div>
+        <div class="spot-list__name">기원정사 · 마라분교<small>Korea’s Southernmost Temple &amp; Schoolhouse</small></div>
+        <div class="spot-list__desc">최남단 사찰과 최남단 분교가 도보로 이어진다. 마라도에서는 모든 것 앞에 “최남단”이 붙는다. 그 작은 단어가 이 섬의 자존심이자 정체성이다.
+        </div>
+      </div>
+      <div class="spot-list__item reveal" data-d="4">
+        <div class="spot-list__num">07</div>
+        <div class="spot-list__name">남대문 해식동굴<small>Namdaemun Sea Cave</small></div>
+        <div class="spot-list__desc">서쪽 해안 절벽이 오랜 해풍에 깎여 만들어진 자연 동굴. 주민 해설사가 추천하는 숨은 스팟. 단, 신작로 선착장 끝자락은 파도 위험 구역이니 가까이
+          가지 말 것.</div>
+      </div>
+      <div class="spot-list__item reveal" data-d="4">
+        <div class="spot-list__num">08</div>
+        <div class="spot-list__name">별빛보호구역의 밤<small>Dark-sky Reserve</small></div>
+        <div class="spot-list__desc">하루를 자고 가는 사람만 만날 수 있는 마라도. 도시에서는 잊혀진 별의 밀도가, 이 작은 섬의 마당 위에는 그대로 남아 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── ECOLOGY ─────── -->
+  <section class="story shell">
+    <div class="story__head">
+      <div>
+        <div class="section-label reveal"><span class="num">04 / 생태</span> Ecology</div>
+        <h2 class="reveal" data-d="1">
+          섬 전체가 <em>천연기념물</em>,<br />
+          그 아래 바다는 더 그렇다.
+        </h2>
+      </div>
+      <p class="reveal" data-d="2">
+        육상의 원시림은 1883년 화전과 함께 사라졌지만, 마라도의 진짜 다양성은 <em>바다 아래</em>에 살아 있다. 해풍과 난류가 만든 가장 남쪽의 생태계는 한반도 어디서도 보기 힘든 얼굴을 하고
+        있다.
+      </p>
+    </div>
+
+    <div class="story__inner reveal">
+      <div class="story__illust">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cross-section: above water = grass island, below water = layered basalt + sea life -->
+
+          <!-- water line -->
+          <line x1="0" y1="100" x2="400" y2="100" stroke="#1A1815" stroke-width="1" />
+
+          <!-- island top profile (above water) -->
+          <path d="M80 100 Q120 88 180 86 Q240 85 280 92 Q310 96 330 100 Z" fill="none" stroke="#1A1815"
+            stroke-width="1.1" />
+          <!-- grass tufts on top -->
+          <g stroke="#1A1815" stroke-width="0.9" fill="none" stroke-linecap="round">
+            <path d="M110 92 L110 86 M114 93 L114 88 M108 92 L106 87" />
+            <path d="M150 88 L150 82 M154 89 L154 84 M148 88 L146 83" />
+            <path d="M200 86 L200 79 M204 87 L204 82 M198 86 L196 80" />
+            <path d="M250 88 L250 82 M254 89 L254 84 M248 88 L246 83" />
+            <path d="M290 94 L290 88 M294 95 L294 90 M288 94 L286 89" />
+          </g>
+          <!-- tiny lighthouse silhouette as landmark -->
+          <g stroke="#1A1815" stroke-width="0.9" fill="none">
+            <rect x="222" y="72" width="6" height="14" />
+            <path d="M220 72 L230 72 L228 68 L222 68 Z" />
+            <circle cx="225" cy="65" r="2" fill="#D94A2D" stroke="#D94A2D" />
+          </g>
+
+          <!-- BELOW WATER: basalt layers (파호이호이 용암) -->
+          <g stroke="#1A1815" stroke-width="0.8" fill="none" opacity="0.7">
+            <path d="M0 130 Q60 126 120 128 Q180 132 240 128 Q300 124 400 130" />
+            <path d="M0 148 Q70 144 130 146 Q200 150 280 145 Q340 142 400 148" />
+            <path d="M0 172 Q80 168 160 170 Q230 174 320 170 Q370 168 400 172" />
+          </g>
+          <!-- basalt fill -->
+          <path d="M0 100 L0 300 L400 300 L400 100 Q330 102 280 100 Q230 98 180 100 Q120 102 80 100 Z" fill="#1A1815"
+            opacity="0.04" />
+
+          <!-- water dots / small fish -->
+          <g fill="#1A1815" opacity="0.35">
+            <circle cx="50" cy="115" r="0.8" />
+            <circle cx="80" cy="125" r="0.8" />
+            <circle cx="120" cy="118" r="0.8" />
+            <circle cx="170" cy="130" r="0.8" />
+            <circle cx="220" cy="115" r="0.8" />
+            <circle cx="280" cy="122" r="0.8" />
+            <circle cx="340" cy="118" r="0.8" />
+          </g>
+
+          <!-- a small fish silhouette -->
+          <g stroke="#1A1815" stroke-width="0.9" fill="none">
+            <path d="M335 140 Q345 135 360 140 Q345 145 335 140 Z" />
+            <path d="M335 140 L328 136 L328 144 Z" />
+          </g>
+
+          <!-- KELP / seaweed (long swaying strands) -->
+          <g stroke="#1A1815" stroke-width="1.1" fill="none" stroke-linecap="round">
+            <path d="M40 195 Q35 175 42 155 Q48 135 40 115" />
+            <path d="M40 180 L34 175 M40 165 L46 160 M40 145 L34 140 M40 130 L46 125" />
+
+            <path d="M180 200 Q175 180 182 160 Q188 140 180 120" />
+            <path d="M180 185 L174 180 M180 170 L186 165 M180 150 L174 145 M180 135 L186 130 M180 125 L174 120" />
+
+            <path d="M340 200 Q345 180 338 160 Q332 140 340 120" />
+            <path d="M340 185 L346 180 M340 170 L334 165 M340 150 L346 145 M340 135 L334 130" />
+          </g>
+
+          <!-- CORAL forms (coral red accent) -->
+          <g stroke="#D94A2D" stroke-width="1.3" fill="none" stroke-linecap="round">
+            <!-- 둔한진총산호 - feathery -->
+            <path d="M105 215 L105 175" />
+            <path d="M105 200 L92 188 M105 200 L118 188" />
+            <path d="M105 188 L94 178 M105 188 L116 178" />
+            <path d="M105 178 L98 172 M105 178 L112 172" />
+
+            <!-- 별혹산호 - branching star -->
+            <path d="M250 215 L250 185" />
+            <path d="M250 195 L240 195 M250 195 L260 195" />
+            <path d="M240 195 L235 188 M240 195 L235 202" />
+            <path d="M260 195 L265 188 M260 195 L265 202" />
+            <path d="M250 185 L246 178 M250 185 L254 178" />
+
+            <!-- 금빛나팔산호 - trumpet form -->
+            <path d="M295 220 L295 195" />
+            <path d="M285 195 Q295 188 305 195" />
+            <ellipse cx="295" cy="193" rx="9" ry="3" fill="none" />
+          </g>
+
+          <!-- 423 typography overlay -->
+          <text x="350" y="60" font-family="Fraunces, serif" font-size="48" font-style="italic" font-weight="300"
+            fill="#D94A2D" text-anchor="end">No.423</text>
+          <text x="350" y="78" font-family="Fraunces, serif" font-size="11" font-style="italic" fill="#1A1815"
+            opacity="0.6" text-anchor="end">Natural Monument · 2000</text>
+
+          <!-- numbered species labels -->
+          <g font-family="Fraunces, serif" font-size="9" font-style="italic" fill="#1A1815" opacity="0.55">
+            <text x="105" y="232">1 · 둔한진총산호</text>
+            <text x="225" y="232">2 · 별혹산호</text>
+            <text x="278" y="240">3 · 금빛나팔산호</text>
+          </g>
+        </svg>
+        <div class="story__illust__cap">
+          <span>Plate 03 — Below the southernmost waterline</span>
+          <span>marine flora &amp; corals</span>
+        </div>
+      </div>
+
+      <div class="story__text">
+        <div class="story__kicker">— 천연기념물 제423호 · 마라해양도립공원</div>
+        <h3 class="story__title">난대성 해양 생물의 가장 북쪽 한계선.</h3>
+        <div class="story__body">
+          <p>마라도는 약 <strong>25만 년 전</strong> 파호이호이 용암이 분출하며 형성된 화산섬이다. 선착장 부근에서 직접 관찰되는 고래등 모양 용암 단면이 그 흔적이다. 섬 주변에는 약
+            <em>20m 높이의 해식애</em>와 해식동굴이 발달해 있고, 연중 난류가 흘러 한반도에서 가장 따뜻한 바다를 품고 있다.</p>
+          <p>이 따뜻한 바다 덕분에 <strong>녹조류·갈조류·홍조류 총 72종</strong>의 난대성 해조류가 자라고, <strong>해면동물 6종, 이매패류 8종, 갑각류 4종 등 한국 미기록종
+              다수</strong>가 발견된다. 보호종인 <em>둔한진총산호·별혹산호·금빛나팔산호</em>가 서식하고, 계절마다 100여 종의 야생화가 풀섬 위에 피고 진다.</p>
+          <p>그래서 마라도에서는 일반 차량이 다닐 수 없다. 작은 전기차 몇 대만이 주민의 생계를 위해 조용히 움직인다.</p>
+        </div>
+        <div class="story__chips">
+          <span><b>72</b>해조류 종</span>
+          <span><b>100+</b>야생화·야생초</span>
+          <span><b>25만년</b>화산 형성</span>
+          <span><b>차량 0</b>전기차만 허용</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── WHY ─────── -->
+  <section class="why shell">
+    <h2 class="reveal">
+      <em>왜</em> 이 섬이<br />
+      좋은가.
+    </h2>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-card__num">01</div>
+        <div class="why-card__title">계절을 가리지 않는 섬</div>
+        <div class="why-card__body">사계절 자리(물고기)가 무진장 잡힌다 해서 ‘마라도’라 불렸다. 봄에는 들꽃, 가을엔 억새, 겨울엔 거센 바람. 어느 계절이든 다른 얼굴이 있다.
+        </div>
+      </div>
+      <div class="why-card reveal" data-d="1">
+        <div class="why-card__num">02</div>
+        <div class="why-card__title">가파르지 않은 산책</div>
+        <div class="why-card__body">섬 전체가 거의 평평해, 남녀노소 부담 없이 한 바퀴를 돈다. 해안선을 따라 산책로가 정비되어 있어, 그저 걷기만 해도 여행이 된다.</div>
+      </div>
+      <div class="why-card reveal" data-d="2">
+        <div class="why-card__num">03</div>
+        <div class="why-card__title">차가 없는 시간</div>
+        <div class="why-card__body">섬 전체가 천연기념물로 지정되어 일반 차량 반입이 제한된다. 엔진 소리가 없는 길 위에서, 발소리와 바람 소리가 다시 들리기 시작한다.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card__num">04</div>
+        <div class="why-card__title">일출과 일몰을 함께</div>
+        <div class="why-card__body">동쪽 절벽에서 해가 뜨고, 서쪽 팔각정에서 해가 진다. 한 섬 안에서 하루의 시작과 끝을 모두 마주할 수 있는 드문 좌표.</div>
+      </div>
+      <div class="why-card reveal" data-d="1">
+        <div class="why-card__num">05</div>
+        <div class="why-card__title">한 그릇의 의식, 자장면</div>
+        <div class="why-card__body">“자장면 시키신 분—” 광고로 유명해진 마라도 자장면. 톳·소라·해산물이 들어간 짭조름한 한 그릇은, 배 시간을 기다리는 동안 먹기에 꼭 좋다.
+        </div>
+      </div>
+      <div class="why-card reveal" data-d="2">
+        <div class="why-card__num">06</div>
+        <div class="why-card__title">가장 남쪽이라는 감각</div>
+        <div class="why-card__body">최남단비, 최남단 등대, 최남단 성당, 최남단 분교. 한국의 어떤 ‘끝’을 직접 발 끝에 대볼 수 있는 곳은, 이 작은 섬뿐이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── LOVE ─────── -->
+  <section class="story story--alt shell">
+    <div class="story__head">
+      <div>
+        <div class="section-label reveal"><span class="num">05 / 사랑</span> Love</div>
+        <h2 class="reveal" data-d="1">
+          “갚아도 좋고, <em>말아도</em> 좋다.”<br />
+          둘이서 가는 끝의 좌표.
+        </h2>
+      </div>
+      <p class="reveal" data-d="2">
+        마라도에는 거대한 러브스토리가 없다. 대신 두 사람이 직접 써 내려가야 하는 작은 좌표가 있을 뿐이다. <em>“여기까지 오면 빚을 가파도(갚아도) 좋고 마라도(말아도) 좋다.”</em> 옛 농담은
+        어느새 연인들의 약속이 되었다.
+      </p>
+    </div>
+
+    <div class="story__inner story__inner--flip reveal">
+      <div class="story__text">
+        <div class="story__kicker">— 두 사람을 위한 웨이포인트</div>
+        <h3 class="story__title">한 섬 안에서, 일출과 일몰을 모두 본다.</h3>
+        <div class="story__body">
+          <p>마라도는 동쪽 절벽에서 해가 뜨고 서쪽 팔각정에서 해가 진다. 한 섬 안에서 하루의 시작과 끝을 같은 사람과 마주할 수 있는 좌표는 한국에 그리 많지 않다. 그래서 어떤 커플은 이 섬에서
+            <strong>“오늘 하루를 둘이 다 봤다”</strong>는 말을 처음 한다.</p>
+          <p>마지막 배가 떠난 16:30 이후의 마라도는 또 다른 얼굴이다. 시끌벅적했던 자장면 거리는 문을 닫고, 팔각정에 남은 사람은 두세 명뿐. 텅 빈 정자에 앉아 함께 노을을 보는 시간은, 그 어떤
+            도시 데이트와도 다른 결의 침묵을 만들어낸다.</p>
+          <p>밤이 되면 섬은 <em>별빛보호구역</em>이 된다. 도시의 빛이 닿지 않는 작은 마당 위로, 한때 우리가 잊고 살던 별의 밀도가 그대로 쏟아진다. 그래서 마라도에 한 번 함께 다녀온 사람들은
+            종종 다음 여행도 이 섬으로 정한다.</p>
+        </div>
+        <div class="story__pull">
+          “끝이 있는 곳에서, 마음은 비로소 시작된다.”<br />
+          <em>— at the end of the land, the heart begins.</em>
+        </div>
+      </div>
+
+      <div class="story__illust">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- gradient sky -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2EEE5" />
+              <stop offset="100%" stop-color="#FBE8DF" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="180" fill="url(#skyGrad)" />
+
+          <!-- sun setting on horizon -->
+          <circle cx="280" cy="155" r="38" fill="#D94A2D" opacity="0.18" />
+          <circle cx="280" cy="155" r="26" fill="#D94A2D" opacity="0.32" />
+          <circle cx="280" cy="155" r="14" fill="#D94A2D" />
+
+          <!-- horizon line -->
+          <line x1="0" y1="180" x2="400" y2="180" stroke="#1A1815" stroke-width="1" />
+
+          <!-- sun reflection on water -->
+          <g stroke="#D94A2D" stroke-width="1" fill="none" opacity="0.5">
+            <line x1="280" y1="190" x2="280" y2="200" />
+            <line x1="270" y1="208" x2="290" y2="208" />
+            <line x1="265" y1="220" x2="295" y2="220" />
+            <line x1="270" y1="232" x2="290" y2="232" />
+          </g>
+
+          <!-- water -->
+          <g stroke="#1A1815" stroke-width="0.6" fill="none" opacity="0.35">
+            <path
+              d="M0 200 Q15 196 30 200 T60 200 T90 200 T120 200 T150 200 T180 200 T210 200 T240 200 T270 200 T300 200 T330 200 T360 200 T400 200" />
+            <path
+              d="M0 240 Q15 236 30 240 T60 240 T90 240 T120 240 T150 240 T180 240 T210 240 T240 240 T270 240 T300 240 T330 240 T360 240 T400 240" />
+            <path
+              d="M0 275 Q15 271 30 275 T60 275 T90 275 T120 275 T150 275 T180 275 T210 275 T240 275 T270 275 T300 275 T330 275 T360 275 T400 275" />
+          </g>
+
+          <!-- cliff edge (foreground silhouette) -->
+          <path
+            d="M0 180 L0 300 L400 300 L400 215 Q360 210 320 213 Q280 216 240 212 Q200 208 160 213 Q120 218 80 214 Q40 210 0 215 Z"
+            fill="#1A1815" opacity="0.06" />
+          <path d="M0 215 Q40 210 80 214 Q120 218 160 213 Q200 208 240 212 Q280 216 320 213 Q360 210 400 215"
+            fill="none" stroke="#1A1815" stroke-width="1" />
+
+          <!-- two figures, back view, slightly overlapping -->
+          <g stroke="#1A1815" stroke-width="1.4" fill="none" stroke-linecap="round">
+            <!-- figure 1 -->
+            <circle cx="142" cy="180" r="6" fill="#1A1815" />
+            <path d="M142 187 L142 220" />
+            <path d="M142 195 L132 210" />
+            <path d="M142 195 L150 208" />
+            <!-- legs -->
+            <path d="M142 220 L137 240" />
+            <path d="M142 220 L147 240" />
+
+            <!-- figure 2 -->
+            <circle cx="160" cy="184" r="6" fill="#1A1815" />
+            <path d="M160 191 L160 222" />
+            <!-- their joined hand -->
+            <path d="M160 198 L150 210" stroke="#D94A2D" stroke-width="1.6" />
+            <path d="M160 198 L168 208" />
+            <!-- legs -->
+            <path d="M160 222 L155 242" />
+            <path d="M160 222 L165 242" />
+
+            <!-- joining heart point at hands -->
+            <circle cx="150" cy="210" r="2" fill="#D94A2D" stroke="none" />
+          </g>
+
+          <!-- coordinate marker / southernmost monument far -->
+          <g stroke="#1A1815" stroke-width="1" fill="none">
+            <line x1="350" y1="215" x2="350" y2="195" />
+            <path d="M345 195 L355 195 L350 188 Z" fill="#1A1815" />
+          </g>
+
+          <!-- coordinate text -->
+          <g font-family="Fraunces, serif" font-style="italic" opacity="0.7">
+            <text x="20" y="35" font-size="11" fill="#1A1815">— 33° 06′ 30″ N</text>
+            <text x="20" y="50" font-size="11" fill="#1A1815">— 126° 16′ 30″ E</text>
+          </g>
+          <text x="380" y="35" font-family="Fraunces, serif" font-size="44" font-style="italic" font-weight="300"
+            fill="#D94A2D" text-anchor="end" letter-spacing="-2">us.</text>
+
+          <!-- small bird silhouettes -->
+          <g stroke="#1A1815" stroke-width="0.9" fill="none" opacity="0.5">
+            <path d="M70 70 Q75 67 80 70 Q85 67 90 70" />
+            <path d="M105 85 Q108 83 111 85 Q114 83 117 85" />
+          </g>
+        </svg>
+        <div class="story__illust__cap">
+          <span>Plate 04 — Two at the southernmost edge</span>
+          <span>last light</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── VIDEO ─────── -->
+  <section class="video-section shell">
+    <div class="video__head">
+      <div>
+        <div class="section-label reveal"><span class="num">06 / 영상</span> Watch</div>
+        <h2 class="reveal" data-d="1">
+          마라도의 <em>비밀</em>을<br />
+          8분 동안 따라가기.
+        </h2>
+      </div>
+      <p class="reveal" data-d="2">
+        문장으로 다 적지 못한 풍경은, 결국 영상으로 보아야 한다. 운진항의 출항부터 등대·최남단비·억새 절벽까지, 가을 마라도의 결을 담은 짧은 다큐.
+      </p>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-frame reveal">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/xU9Hys1QwUA?si=0Wt0tibTpXUqy1zO"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <div class="video__meta reveal" data-d="1">
+        <div class="video__meta__chan">Korea Travel · 8분 21초</div>
+        <h3 class="video__meta__title">한국에서 꼭 가봐야 할 마라도의 비밀을 찾아서</h3>
+        <div class="video__meta__sub">— A short documentary on Korea’s southernmost island</div>
+
+        <div class="summary" id="vidSummary">
+          <p class="summary__short">
+            운진항에서 배로 30분, 고구마 모양의 작은 섬에 발을 딛는 순간부터 영상은 시작된다. 등대·최남단비·마라도성당·자장면 거리·억새 절벽까지, 도보 한 시간 반 코스의 결을 천천히 따라간다.
+          </p>
+          <div class="summary__more">
+            <p>섬에서 가장 높은 자리에 선 <strong>마라도 등대</strong>는 1915년 점등된 이래 한 세기 넘게 같은 일을 해왔고, 영상은 이 등대 마당에 놓인 세계 유명 등대 모형들을 함께
+              비춘다. 가을 햇살에 황금빛으로 흔들리는 <em>억새 초원</em>과, 해풍에 깎인 20m 절벽 아래 검은 현무암 해안이 파노라마로 이어진다.</p>
+            <p>중반에는 “자장면 시키신 분—” 광고로 유명해진 자장면 거리와, 전복 껍데기를 닮은 <strong>마라도 성당</strong>의 둥근 지붕이 등장한다. 마지막엔 남쪽 끝 절벽 위
+              <em>최남단비</em> 앞에 서서, 북위 33°06′30″의 좌표를 발끝에 대보는 장면으로 마무리된다.</p>
+            <p>편집은 과장 없이 잔잔하다. 자막과 음악만으로도 “섬을 한 바퀴 돈다”가 어떤 호흡인지 충분히 전해진다. 마라도 입도 전, 또는 다녀온 직후 다시 보면 더 좋다.</p>
+          </div>
+        </div>
+
+        <button class="summary__toggle" type="button" aria-expanded="false" aria-controls="vidSummary"
+          data-target="vidSummary">
+          <span class="lbl-open">더보기</span>
+          <span class="lbl-close">접기</span>
+          <span class="tog" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TIPS ─────── -->
+  <section class="tips shell">
+    <div class="tips__head reveal">
+      <h2><em>여행 팁</em> — 알아두면 좋은 것들</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip reveal">
+        <div class="tip__n">01</div>
+        <div>
+          <div class="tip__title">신분증은 원본으로</div>
+          <div class="tip__body">해운법상 승선 시 주민등록증·운전면허증·여권 등 원본 신분증이 반드시 필요하다. 모바일 신분증(PASS 앱)도 인정된다.</div>
+        </div>
+      </div>
+      <div class="tip reveal" data-d="1">
+        <div class="tip__n">02</div>
+        <div>
+          <div class="tip__title">출항 30분 전 도착</div>
+          <div class="tip__body">예매했더라도 출항 30분 전까지 매표소에서 발권해야 한다. 20분 전부터는 발권이 마감된다.</div>
+        </div>
+      </div>
+      <div class="tip reveal">
+        <div class="tip__n">03</div>
+        <div>
+          <div class="tip__title">기상 결항을 늘 의식할 것</div>
+          <div class="tip__body">바람이 강한 날, 파도가 높은 날엔 결항된다. 출발 당일 아침에 운항 여부를 다시 확인하자.</div>
+        </div>
+      </div>
+      <div class="tip reveal" data-d="1">
+        <div class="tip__n">04</div>
+        <div>
+          <div class="tip__title">그늘이 없다, 챙겨야 할 것</div>
+          <div class="tip__body">섬 전체에 큰 나무가 거의 없다. 모자·선크림·생수, 그리고 바람을 막을 가벼운 외투를 준비하자.</div>
+        </div>
+      </div>
+      <div class="tip reveal">
+        <div class="tip__n">05</div>
+        <div>
+          <div class="tip__title">배에서는 ‘먼저 내리기’</div>
+          <div class="tip__body">선착장에서 가장 먼저 내리는 사람과 마지막에 내리는 사람의 체류 시간은 약 20분 차이가 난다. 짐은 가볍게.</div>
+        </div>
+      </div>
+      <div class="tip reveal" data-d="1">
+        <div class="tip__n">06</div>
+        <div>
+          <div class="tip__title">신작로 선착장은 위험 구역</div>
+          <div class="tip__body">기원정사 앞 신작로 끝자락은 갑작스런 파도에 휩쓸리는 사고가 있던 곳. 절대 끝까지 내려가지 말 것.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── CLOSING ─────── -->
+  <section class="closing shell">
+    <div class="closing__line reveal">— Last boat —</div>
+    <h2 class="closing__big reveal" data-d="1">
+      마지막 배가 떠나면,<br />
+      섬은 <em>다른 이름</em>이 된다.
+    </h2>
+    <div class="closing__time reveal" data-d="2">
+      16:30
+      <small>The island after the last ferry · 마라도 출발 막배</small>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 · 마라도 한 페이지 웹진</span>
+    <span class="latin-em">— scroll back to the top of the wind</span>
+    <span>Sources · songakferry.com / visitjeju.net</span>
+  </footer>
+
+  <script>
+    // Scroll-reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Summary "더보기" toggle
+    document.querySelectorAll('.summary__toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        const open = target.classList.toggle('is-open');
+        btn.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+  </script>
+
+</body>
+
+</html>
